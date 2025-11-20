@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meet Bruno - My Loyal Dog</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .storybook {
+            background: #fff;
+            width: 100%;
+            max-width: 900px;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            color: #ff7676;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .pet {
+            width: 260px;
+            height: 260px;
+            background: linear-gradient(135deg, #fff3cd, #ffe0a1);
+            border-radius: 50%;
+            margin: auto;
+            font-size: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            animation: float 3s infinite;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 25px;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .story {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin: 20px 0;
+            color: #333;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .highlight {
+            color: #ff7676;
+            font-weight: bold;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            color: #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: #ffffff55;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: 0.6s;
+        }
+
+        .btn:hover:before {
+            width: 250px;
+            height: 250px;
+        }
+
+        .feed {
+            background: linear-gradient(135deg, #ff9a9e, #ff6a88);
+        }
+
+        .play {
+            background: linear-gradient(135deg, #42a5f5, #5ec6ff);
+        }
+
+        .love {
+            background: linear-gradient(135deg, #ff6f91, #ffcc70);
+            color: #333;
+        }
+
+        .message {
+            font-size: 1.3em;
+            color: #ff7676;
+            font-weight: bold;
+            height: 30px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="storybook">
+        <h1>Meet Bruno 🐶</h1>
+
+        <div style="position: relative; width: 260px; margin: auto;">
+            <div class="sparkle" style="top: -10px; left: -10px;">✨</div>
+            <div class="sparkle" style="top: -10px; right: -10px;">⭐</div>
+            <div class="sparkle" style="bottom: -10px; left: -10px;">✨</div>
+            <div class="sparkle" style="bottom: -10px; right: -10px;">⭐</div>
+
+            <div class="pet" id="pet" onclick="petAction()">🐶</div>
+        </div>
+
+        <p class="story">
+            Bruno is my <span class="highlight">loyal dog</span> who loves running in the park.
+            His <span class="highlight">soft fur</span> feels like a warm blanket, and he always
+            wags his tail when he sees me. Every day is an adventure with Bruno —
+            he is my <span class="highlight">best friend</span> forever! 🐾✨
+        </p>
+
+        <div>
+            <button class="btn feed" onclick="action('feed','🍖')">🍖 Feed</button>
+            <button class="btn play" onclick="action('play','🎾')">🎾 Play</button>
+            <button class="btn love" onclick="action('love','❤️')">❤️ Love</button>
+        </div>
+
+        <div class="message" id="msg"></div>
+    </div>
+
+    <script>
+        const text = {
+            feed: ["Bruno enjoys the treat! 🐶🍖", "Yum yum! 😋", "Bruno’s belly is happy! ✨"],
+            play: ["Bruno is playing fetch! 🎾", "Zoom zoom! 🐕💨", "Bruno caught the ball! ⭐"],
+            love: ["Bruno cuddles you ❤️", "He wags his tail happily! 🐾", "So much love! ✨"],
+            click: ["Woof! 🐶", "Bruno licks your hand 👅", "Happy dog dance! 💃🐕"]
+        };
+
+        function action(type, emoji) {
+            showMsg(type);
+            dropEmoji(emoji);
+        }
+
+        function petAction() {
+            showMsg('click');
+            const pet = document.getElementById("pet");
+            pet.style.transform = "scale(1.2) rotate(360deg)";
+            setTimeout(() => pet.style.transform = "", 600);
+        }
+
+        function showMsg(type) {
+            const m = document.getElementById("msg");
+            m.textContent = text[type][Math.floor(Math.random() * text[type].length)];
+            m.style.opacity = 1;
+
+            setTimeout(() => m.style.opacity = 0, 2500);
+        }
+
+        function dropEmoji(e) {
+            for (let i = 0; i < 4; i++) {
+                const el = document.createElement("div");
+                el.textContent = e;
+
+                Object.assign(el.style, {
+                    position: "fixed",
+                    left: Math.random() * innerWidth + "px",
+                    top: innerHeight + "px",
+                    fontSize: "30px",
+                    transition: "2s",
+                    pointerEvents: "none"
+                });
+
+                document.body.appendChild(el);
+
+                setTimeout(() => (el.style.top = "-50px"), 50);
+                setTimeout(() => el.remove(), 2100);
+            }
+        }
+    </script>
+</body>
+</html>
